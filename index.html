@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تطبيق أكاديمية Challenge للإسكواش</title>
+<meta name="description" content="احجز تمرينك وملعبك وتابع مواعيدك من موبايلك.">
+<meta property="og:title" content="تطبيق أكاديمية Challenge للإسكواش">
+<meta property="og:description" content="احجز تمرينك من موبايلك.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--wall:#faf9f5;--ink:#15181d;--line:#c8102e;--dot:#f2c200;--floor:#dfb57c;--rim:transparent}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--wall:#15181d;--ink:#f3f1ec;--line:#d92c43;--floor:#5f4224;--rim:#666d7d}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;background:var(--wall);color:var(--ink);font-family:Cairo,Tahoma,sans-serif;text-align:center;line-height:1.7}
+.out{height:10px;background:var(--line)}
+main{flex:1;width:100%;max-width:420px;margin:0 auto;padding:0 24px 40px}
+.name{margin:32px 0 8px;font-weight:700}
+h1{margin:0 0 88px;font-size:2.3rem;font-weight:900;line-height:1.35}
+.service{position:relative;height:6px;margin:0 calc(50% - 50vw) 32px;background:var(--line)}
+.ball{position:absolute;bottom:6px;left:calc(50% - 25px);width:50px;height:50px;border-radius:50%;border:1px solid var(--rim);background:radial-gradient(circle at 35% 30%,#555,#0b0b0b 62%);animation:drop 1.2s ease-in-out both}
+.ball::before,.ball::after{content:"";position:absolute;top:21px;width:8px;height:8px;border-radius:50%;background:var(--dot)}
+.ball::before{left:13px}
+.ball::after{left:27px}
+ul{list-style:none;margin:0 0 32px;padding:0;font-size:1.1rem}
+li{padding:6px 0}
+.btn{display:block;margin-top:16px;padding:16px;border-radius:12px;background:var(--line);color:#fff;font-size:1.2rem;font-weight:700;text-decoration:none}
+.alt{background:var(--ink);color:var(--wall)}
+.btn:focus-visible{outline:4px solid var(--dot);outline-offset:3px}
+.steps{margin:28px 0 0;padding-inline-start:22px;text-align:start}
+.warn{margin:24px 0 0;padding:12px;border:3px solid var(--dot);border-radius:12px;font-weight:700}
+.note{opacity:.8;margin-top:24px}
+.floor{height:64px;background:var(--floor);border-top:12px solid var(--line)}
+@keyframes drop{0%{transform:translateY(-70px)}45%,82%,100%{transform:translateY(0)}65%{transform:translateY(-22px)}91%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.ball{animation:none}}
+</style>
+</head>
+<body>
+<div class="out"></div>
+<main>
+  <p class="name" dir="ltr">Challenge Squash Academy</p>
+  <h1>احجز تمرينك من موبايلك</h1>
+  <div class="service"><div class="ball" aria-hidden="true"></div></div>
+  <ul>
+    <li>احجز حصتك أو ملعبك قبل ما تيجي</li>
+    <li>تابع كل مواعيدك في مكان واحد</li>
+    <li>يوصلك تذكير قبل التمرين</li>
+  </ul>
+
+  <div id="android">
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.ChallengeAcademy.app&amp;referrer=utm_source%3Dfacebook%26utm_medium%3Dpaid%26utm_campaign%3Dapp_launch">أندرويد: نزّل من Google Play</a>
+  </div>
+
+  <div id="ios">
+    <p class="warn" id="inapp" hidden>على الآيفون لازم تفتح الصفحة في Safari الأول: اضغط ⋯ واختار «فتح في المتصفح».</p>
+    <ol class="steps">
+      <li>اضغط الزرار وافتح التطبيق في Safari.</li>
+      <li>اضغط ⋯ ثم «مشاركة» (أو زرار المشاركة لو ظاهر).</li>
+      <li>اختار «إضافة إلى الشاشة الرئيسية» ثم «إضافة».</li>
+    </ol>
+    <a class="btn alt" href="https://challenge-squash-academy.web.app/">آيفون: افتح التطبيق</a>
+  </div>
+
+  <p class="note">الحضور بالحجز من التطبيق.</p>
+</main>
+<div class="floor"></div>
+<script>
+var ua = navigator.userAgent;
+var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+if (/Android/i.test(ua)) {
+  document.getElementById('ios').hidden = true;
+} else if (ios) {
+  document.getElementById('android').hidden = true;
+  if (/FBAN|FBAV|FB_IAB|Instagram/.test(ua)) document.getElementById('inapp').hidden = false;
+}
+</script>
+</body>
+</html>
